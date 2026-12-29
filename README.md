@@ -3,8 +3,7 @@
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 [![Swift Package Manager](https://img.shields.io/badge/Swift%20Package%20Manager-compatible-brightgreen.svg?style=flat)](https://swift.org/package-manager/)
-[![CocoaPods Version](https://img.shields.io/cocoapods/v/YNExpandableCell.svg?style=flat)](https://cocoapods.org/pods/YNExpandableCell)
-[![Platform](https://img.shields.io/badge/platform-iOS%2013%2B-lightgrey.svg?style=flat)](https://developer.apple.com/ios/)
+[![Platform](https://img.shields.io/badge/platform-iOS%2015%2B-lightgrey.svg?style=flat)](https://developer.apple.com/ios/)
 [![Swift 6.0](https://img.shields.io/badge/Swift-6.0-orange.svg?style=flat)](https://developer.apple.com/swift/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](https://github.com/younatics/YNExpandableCell/blob/master/LICENSE)
 
@@ -18,7 +17,7 @@ Easiest usage of expandable & collapsible cell for iOS, written in Swift 6. You 
 
 ## Requirements
 
-`YNExpandableCell` is written in Swift 6 and uses Swift tools version 6.0. It supports iOS 15.0+ through Swift Package Manager and CocoaPods. The CocoaPods deployment target is also iOS 15.0.
+`YNExpandableCell` is written in Swift 6 and uses Swift tools version 6.0. It supports iOS 15.0+ through Swift Package Manager.
 
 ## Installation
 
@@ -36,15 +35,6 @@ Or add it to your `Package.swift`:
 dependencies: [
     .package(url: "https://github.com/younatics/YNExpandableCell.git", from: "2.0.0")
 ]
-```
-
-### CocoaPods
-
-YNExpandableCell 2.0.0 is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
-
-```ruby
-pod 'YNExpandableCell', '2.0.0'
 ```
 
 ## Usage
