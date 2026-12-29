@@ -1,4 +1,10 @@
 # Updates
+## [v2.1.1](https://github.com/younatics/YNExpandableCell/releases/tag/2.1.1)
+* Fix expanded cells being cropped when a row above them is expanded or collapsed (#27)
+* A delegate that leaves out `numberOfSections(in:)` gets one section, and one that leaves out `heightForRowAt` gets automatic height, instead of an empty table (#20)
+* `heightForRowAt` receives the delegate's own row index, not the on-screen row
+* CocoaPods packaging is removed; install with Swift Package Manager (2.1.0 is the last version on CocoaPods trunk)
+
 ## [v2.1.0](https://github.com/younatics/YNExpandableCell/releases/tag/2.1.0)
 * Raise the minimum deployment target to iOS 15.0 (Xcode 26/27 no longer build for iOS 13/14)
 * Add an optional `bundle` parameter to `registerCellsWith(nibNames:and:bundle:)` so Swift package consumers can register nibs from `Bundle.module` (default stays the main bundle)

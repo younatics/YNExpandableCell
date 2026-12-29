@@ -144,8 +144,7 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
     /// Basic UITableViewDelegate: func numberOfSections(in tableView: UITableView) -> Int
     open func numberOfSections(in tableView: UITableView) -> Int {
         guard let delegate = self.ynDelegate else { return Int() }
-        guard let numberOfSection = delegate.numberOfSections?(in: self) else { return Int() }
-        return numberOfSection
+        return delegate.numberOfSections?(in: self) ?? 1
     }
     
     /// Basic UITableViewDelegate: func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int
@@ -241,10 +240,8 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
     open func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         guard let delegate = self.ynDelegate else { return 44 }
         
-        var height:CGFloat = 0
-        if let normalHeight = delegate.tableView?(self, heightForRowAt: indexPath) {
-            height = normalHeight
-        }
+        let internalIndexPath = IndexPath(row: indexPath.row - self.expandedRowCountSince(current: indexPath), section: indexPath.section)
+        var height = delegate.tableView?(self, heightForRowAt: internalIndexPath) ?? UITableView.automaticDimension
 
         for expandedIndexPaths in self.expandedIndexPaths {
             if indexPath == expandedIndexPaths {
@@ -279,8 +276,8 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
         let index = self.expandedIndexPaths.firstIndex(of: expandedIndexPath)
         guard let _index = index else { return }
         self.expandedIndexPaths.remove(at: _index)
-        self.deleteRows(at: [expandedIndexPath], with: ynTableViewRowAnimation)
         self.expandedIndexPathsDeselectAfter(current: indexPath)
+        self.deleteRows(at: [expandedIndexPath], with: ynTableViewRowAnimation)
         
         guard let ynExpandableCell = cellForRow(at: indexPath) as? YNExpandableCell else { return }
         ynExpandableCell.normal()
@@ -291,8 +288,8 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
     private func didSelectRowLogicAt(indexPath: IndexPath) {
         let insertIndexPath = IndexPath(row: indexPath.row + 1, section: indexPath.section)
         self.expandedIndexPaths.append(insertIndexPath)
-        self.insertRows(at: [insertIndexPath], with: ynTableViewRowAnimation)
         self.expandedIndexPathsSelectAfter(current: indexPath)
+        self.insertRows(at: [insertIndexPath], with: ynTableViewRowAnimation)
         
         guard let ynExpandableCell = cellForRow(at: indexPath) as? YNExpandableCell else { return }
         ynExpandableCell.selected()
