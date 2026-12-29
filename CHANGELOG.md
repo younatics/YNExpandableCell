@@ -1,4 +1,7 @@
 # Updates
+## [v2.2.0](https://github.com/younatics/YNExpandableCell/releases/tag/2.2.0)
+* Add `expandsOneAtATime`: expanding a row collapses every other expanded row first (#26)
+
 ## [v2.1.1](https://github.com/younatics/YNExpandableCell/releases/tag/2.1.1)
 * Fix expanded cells being cropped when a row above them is expanded or collapsed (#27)
 * A delegate that leaves out `numberOfSections(in:)` gets one section, and one that leaves out `heightForRowAt` gets automatic height, instead of an empty table (#20)

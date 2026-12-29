@@ -122,6 +122,9 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
         }
     }
     
+    /// Expanding a row collapses every other expanded row first.
+    open var expandsOneAtATime = false
+
     /// Collapse all cell
     open func collapseAll() {
         while self.expandedIndexPaths.count > 0{
@@ -286,6 +289,13 @@ open class YNTableView: UITableView, UITableViewDataSource, UITableViewDelegate 
 
 
     private func didSelectRowLogicAt(indexPath: IndexPath) {
+        var indexPath = indexPath
+        if expandsOneAtATime {
+            // Closing the rows above moves the tapped row up by one for each of them.
+            let expandedAbove = self.expandedRowCountSince(current: indexPath)
+            self.collapseAll()
+            indexPath.row -= expandedAbove
+        }
         let insertIndexPath = IndexPath(row: indexPath.row + 1, section: indexPath.section)
         self.expandedIndexPaths.append(insertIndexPath)
         self.expandedIndexPathsSelectAfter(current: indexPath)

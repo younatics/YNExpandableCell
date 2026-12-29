@@ -45,6 +45,21 @@ final class ExpansionLayoutTests: XCTestCase {
         _ = w
     }
 
+    func testExpandsOneAtATimeCollapsesTheOtherRow() {
+        let d = D()
+        let (w, tv) = make(d)
+        tv.expandsOneAtATime = true
+        tv.tableView(tv, didSelectRowAt: IndexPath(row: 0, section: 0))
+        tv.layoutIfNeeded()
+        // Data row 2 sits at row 3 while row 0 is expanded.
+        tv.tableView(tv, didSelectRowAt: IndexPath(row: 3, section: 0))
+        tv.layoutIfNeeded()
+        XCTAssertEqual(tv.numberOfRows(inSection: 0), 7)
+        XCTAssertEqual(tv.rectForRow(at: IndexPath(row: 1, section: 0)).height, 44)
+        XCTAssertEqual(tv.rectForRow(at: IndexPath(row: 3, section: 0)).height, 100)
+        _ = w
+    }
+
     func testDefaultsWithoutOptionalMethods() {
         let d = Minimal()
         let (w, tv) = make(d)
